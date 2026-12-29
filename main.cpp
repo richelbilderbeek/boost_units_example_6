@@ -1,3 +1,4 @@
+#include <cmath>
 #include <iostream>
 #include <iomanip>
 
@@ -21,12 +22,15 @@ int main()
   }
 
   //Converting between radians and degrees
-  using boost::units::degree::degree;
+  //Thanks to @samkramer for the solution
   {
-    const Angle r(2.0 * boost::units::si::radians);
+    typedef boost::units::quantity<boost::units::degree::plane_angle> AngleInDegrees;
+    const Angle r(2.0 * pi * radians);
+    const AngleInDegrees d(r);
+    const Angle r_again(d);
     std::cout
-      << "r is " << r << ", and "
-      << (r * degree / radians).value() << " degrees" //Gives incorrect answer
+      << r << " is " << d.value() << " degrees\n"
+      << d.value() << " degrees is " << r_again << '\n'
     ;
   }
 }
